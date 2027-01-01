@@ -15,5 +15,24 @@ A Django project for learning how to protect user accounts. Work in progress.
 5. `python manage.py migrate`
 6. `python manage.py runserver`, then open `/signup/`
 
+## Anomaly detection demo
+`ml_demo.py` trains an Isolation Forest on synthetic login data
+(hour, new IP, new device, failed attempts).
+
+Run it with `python ml_demo.py`.
+
+| Group | Flagged as suspicious |
+|---|---|
+| Normal users | 5.4% |
+| VPN users | 13.2% |
+| Attackers | 99.8% |
+
+## Limitations
+- All data is synthetic, so these are not real-world results.
+- The simulated attackers are very different from normal users.
+- The model is not connected to the website yet.
+
 ## Next steps
-- Detect unusual logins with a simple machine learning model
+- Use real login records from the site
+- Test more realistic attackers
+- Compare other models
